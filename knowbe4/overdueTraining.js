@@ -141,8 +141,7 @@ export default {
         const existing = seen.get(key);
         if (!existing || days > existing.daysOverdue) {
           seen.set(key, {
-            name: `${e.user.first_name} ${e.user.last_name}`.trim(),
-            campaign: campaign.name,
+            nameAndCampaign: `${e.user.first_name} ${e.user.last_name} — ${campaign.name}`.trim(),
             daysOverdue: days
           });
         }
