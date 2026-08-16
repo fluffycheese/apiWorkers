@@ -1,0 +1,27 @@
+    - KnowBe4 Overdue Training:
+        href: https://training.knowbe4.com
+        icon: /icons/knowbe4.png
+        description: Users overdue on active training campaigns
+        widget:
+            type: customapi
+            url: <URL of your Cloudflare worker>
+            refreshInterval: 3600000 # 3600000 = 1hr
+            mappings:
+                - field: totalOverdueUsers
+                  label: Overdue Users
+                  format: number
+    - KnowBe4 Overdue List:
+        href: https://training.knowbe4.com
+        icon: /icons/knowbe4.png
+        description: Overdue users sorted by most days overdue
+        widget:
+            type: customapi
+            url: <URL of your Cloudflare worker>
+            refreshInterval: 3600000 # 3600000 = 1hr
+            display: dynamic-list
+            mappings:
+                items: overdueList
+                name: name       # user's full name (left side)
+                label: daysOverdue # days overdue (right side)
+                limit: 10        # show top 10 worst offenders
+                target: <URL of your Cloudflare worker>
