@@ -21,7 +21,7 @@
             display: dynamic-list
             mappings:
                 items: overdueList
-                name: name       # user's full name (left side)
-                label: daysOverdue # days overdue (right side)
+                name: nameAndCampaign # "Full Name — Campaign" (left side)
+                label: daysOverdue    # days overdue (right side)
                 limit: 10        # show top 10 worst offenders
                 target: <URL of your Cloudflare worker>
